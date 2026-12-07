@@ -152,3 +152,8 @@ items:
   - chapters: [ch06, posfacio, apfeito, apA, apB, apmemoria, aptecnico]
     issue: "Back-matter callbacks mixed first launch with the later eight-day tally, initial drafting with later additions, and Bun's work date with its report date."
     ruling: "Newsletter: development February 10-15, first autonomous run February 16, later eight-day/274-commit tally. The October 13 same-day draft describes the initial structure; ch13b was added October 14. Keep the October 13 ai-memory release separate from book completion. Bun's Rust work happened in May and was reported July 8. Git status/staged diff belong to pre-commit checks; pre-push review covers every outgoing commit, including subsequently removed files."
+
+  # --- 2026-12-07: reader review of Chapter 3 (#17)
+  - chapters: [ch03]
+    issue: "Chapter 3 blurred agent (model + harness) with harness right after defining both, left unexplained why the mixed DeepSeek/Opus fallback scored 69 (lower than both models alone), and opened with 'from failure to the elite' right before the invalid 69 baseline (#17)."
+    ruling: "State explicitly that agent = model + harness (noting the everyday shorthand of calling tools like Claude Code and OpenCode coding agents) and attribute system prompt, tools and loop to the harness. Explain from the 04/24 post that the 69 score came from Opus entering mid-failure as a fallback without the full task context, leaving documentation and packaging incomplete. Scope the opening hook to cover both stalling out of the gate (DeepSeek) and going from near-zero delivery to the elite (MiniMax M3 / Grok 4.3)."
