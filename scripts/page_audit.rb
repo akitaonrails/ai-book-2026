@@ -13,6 +13,8 @@
 #   OVERFULL         a line extending past the text block's left/right edge
 #   OVERSIZED        an image taller than ~62% of the text block or wider
 #                    than the text block
+#   TOC-OFFSET       a level-1 heading whose TOC/bookmark location differs from
+#                    its rendered opening page, or main matter not starting at fl. 1
 #
 # Structure comes from invisible records the akita-book template writes
 # (`ak-audit` metadata: headings, block starts/ends, with page and y),
@@ -68,12 +70,23 @@ end
 # Same per-chapter tightening the PDFs were compiled with (see `rake fit`).
 tighten_file = uiclap ? File.join(ROOT, "build/uiclap/pt/.tighten") : File.join(ROOT, "build", lang, ".tighten")
 tighten = File.exist?(tighten_file) ? File.read(tighten_file).strip : ""
-meta = JSON.parse(run(TYPST, "query", "--root", ROOT, "--font-path", File.join(ROOT, "assets", "fonts"),
-                      "--input", "edition=#{edition == 'ebook' ? 'ebook' : 'print'}",
-                      "--input", "binding=#{edition == 'paperback' ? 'paperback' : 'hardcover'}", "--input", "tighten=#{tighten}",
-                      typ, "metadata", "--field", "value"))
-meta.select! { _1.is_a?(Hash) && _1["ak"] }
+eval_expr = <<~TYPST
+  (
+    meta: query(metadata).map(it => it.value),
+    h1_locs: query(heading.where(level: 1)).map(h => (
+      page: h.location().page(),
+      folio: counter(page).at(h.location()).first(),
+    )),
+  )
+TYPST
+queried = JSON.parse(run(TYPST, "eval", eval_expr, "--in", typ, "--root", ROOT,
+                         "--font-path", File.join(ROOT, "assets", "fonts"),
+                         "--input", "edition=#{edition == 'ebook' ? 'ebook' : 'print'}",
+                         "--input", "binding=#{edition == 'paperback' ? 'paperback' : 'hardcover'}",
+                         "--input", "tighten=#{tighten}"))
+meta = queried.fetch("meta").select { _1.is_a?(Hash) && _1["ak"] }
 h1s = meta.select { _1["ak"] == "h1" }
+h1_locs = queried.fetch("h1_locs")
 
 # --- text lines and images per page
 Line = Struct.new(:x0, :y0, :x1, :y1, :text)
@@ -126,6 +139,30 @@ where = ->(p) { "#{file_for.(unit_at.(p))}:#{p}#{folio.(p) ? " (fl. #{folio.(p)}
 
 findings = []
 add = ->(kind, p, msg) { findings << [p, kind, "#{where.(p)}  #{kind}  #{msg}"] }
+
+# TOC-OFFSET: heading.location() powers TOC page numbers, TOC links, PDF
+# bookmarks and ak-opening-page(). Every level-1 heading must anchor on the
+# page where it actually renders, and main matter must open at folio 1.
+if h1s.size != h1_locs.size
+  add.("TOC-OFFSET", 1, "level-1 heading count mismatch (#{h1_locs.size} locations vs #{h1s.size} rendered)")
+else
+  h1s.zip(h1_locs).each do |h, loc|
+    rendered_folio = h["folio"] || folio.(h["page"])
+    if loc["page"] != h["page"]
+      add.("TOC-OFFSET", h["page"], "\"#{h['title']}\" TOC/link points to PDF page #{loc['page']} (fl. #{loc['folio']}) instead of page #{h['page']}#{rendered_folio ? " (fl. #{rendered_folio})" : ''}")
+    elsif rendered_folio && h["page"] >= main_start && loc["folio"] != rendered_folio
+      add.("TOC-OFFSET", h["page"], "\"#{h['title']}\" TOC prints folio #{loc['folio']} instead of #{rendered_folio}")
+    end
+  end
+  first_idx = h1s.index { _1["page"] == main_start }
+  if first_idx
+    first_h = h1s[first_idx]
+    first_actual_folio = first_h["folio"] || h1_locs[first_idx]["folio"]
+    if first_actual_folio != 1
+      add.("TOC-OFFSET", main_start, "first main-matter unit \"#{first_h['title']}\" opens on folio #{first_actual_folio} instead of 1")
+    end
+  end
+end
 
 # HEADING-AT-FOOT
 meta.select { _1["ak"] == "h" }.each do |h|

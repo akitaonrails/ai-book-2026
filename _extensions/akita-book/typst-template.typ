@@ -115,6 +115,12 @@
     set par(leading: 0.62em - 0.12pt * level, spacing: 0.62em - 0.12pt * level)
     body
   } else { body }
+  // Flush pending floats at the end of the unit body and mark any parity blank
+  // verso page before the next level-1 heading so `show heading.where(level: 1)`
+  // can start directly with `pagebreak(...)` (keeping `heading.location()` on
+  // the actual opening page for TOC folios, TOC links, bookmarks and headers).
+  place.flush()
+  ak-blank.update(true)
 }
 
 #let ak-is-part(h) = h.at("label", default: none) == <akita-part>
@@ -137,6 +143,7 @@
     #block(width: 85%, text(font: ak-sans, size: 21pt, weight: "regular",
       hyphenate: false, fill: ak-ink, title))
   ]
+  ak-blank.update(true)
 }
 
 #let ak-chapter-open(it, chapter-label, appendix-label) = context {
@@ -193,7 +200,7 @@
 }
 
 #let ak-footer() = context {
-  if not ak-blank.get() and ak-opening-page() {
+  if ak-opening-page() {
     let p = here().page()
     let is-part = query(heading.where(level: 1))
       .filter(h => h.location().page() == p).any(ak-is-part)
@@ -328,13 +335,13 @@
   show heading: set text(font: ak-sans, fill: ak-ink, hyphenate: false)
   show heading: set par(justify: false, first-line-indent: 0pt)
   show heading.where(level: 1): it => {
-    // Pending floats go out before the break, so no figure drifts into the
-    // next chapter.
-    place.flush()
-    ak-blank.update(true)
+    // Must lead with `pagebreak` (no state update or flush ahead of it) so
+    // Typst anchors `it.location()` on the new opening page rather than the
+    // pre-break page.
     pagebreak(weak: true, to: if akita-ebook { none } else { "odd" })
     ak-blank.update(false)
     ak-audit("h1", part: ak-is-part(it), numbered: it.numbering != none,
+      folio: counter(page).get().first(),
       label: if it.has("label") { str(it.label) } else { "" }, title: ak-str(it.body),
       num: if it.numbering != none { numbering(it.numbering, ..counter(heading).get()) } else { "" })
     if ak-is-part(it) { ak-part-page(it) } else { ak-chapter-open(it, chapter-label, appendix-label) }
