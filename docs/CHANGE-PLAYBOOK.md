@@ -86,7 +86,7 @@ errors) for each language, CHANGELOG entry, `vX.Y.Z` tag.
 | `scripts/lint_chapter.rb` | voice bans, paragraph length, raw URLs, unknown keys, provenance markers, naming rules (`naming_rules` in `book/continuity.yml`: GPT tiers, Z.ai, sprint); warnings for `generalization_watch` phrases (R3), name-dense sentences and bullet lists over 8 items outside appendices (R9) |
 | `scripts/en_quote_punct.rb [--check]` | EN house style: periods and commas inside closing quotes (`rake check BOOK_LANG=en` runs it with `--check`) |
 | `scripts/review.rb validate\|summary\|status` (`rake review DIR=...`) | copyedit findings files are well-formed, quotes exist in their units, items carry stable ids; after applying, which items are still unchanged (docs/COPYEDIT.md) |
-| `scripts/page_audit.rb` | no split blocks, stranded headings, gaps, runts, oversized images, overfull lines |
+| `scripts/page_audit.rb` | no split blocks, stranded headings, gaps, runts, oversized images, overfull lines, or TOC/bookmark page offsets (`TOC-OFFSET`, including main matter opening on folio 1) |
 | `epubcheck` | valid EPUB |
 | `scripts/style_report.rb` (`rake style`) | copyedit step 1: repeated passages, recurring phrases, overused words, term variants, PT comparatives, `signature_lines` outside their units (R10; `--strict` exits 1) (docs/COPYEDIT.md) |
 | `scripts/balance_report.rb` (`rake balance`) | structural balance: words per unit and per source post, share of the narrative, overlap between units (build/<lang>/balance.md) |

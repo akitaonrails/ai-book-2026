@@ -21,9 +21,9 @@ mirrored pages. These retain the previously checked 16x23 layout unchanged.
 The existing fonts and figure sizes are retained; the final page count is
 reported by the audit, not assumed from the Amazon edition.
 
-Local proof verified on 2026-10-17: 547 pages, 160 x 230 mm, strict page
-audit clean. The interior was renamed from the abandoned Clube de Autores
-target without rebuilding or changing its bytes. No UICLAP ISBN is configured.
+Local interior verified on 2026-12-07 (v1.1.1): 545 pages, 160 x 230 mm, strict
+page audit clean (was 547 pages in v1.0.0–v1.1.0 before the #16 front-matter
+blank-page fix). No UICLAP ISBN is configured.
 
 `rake uiclap_cover` builds the upload file
 `build/uiclap/pt/Competente-o-Suficiente-uiclap-cover.jpg`, plus a PDF proof
@@ -40,9 +40,10 @@ from the unchanged 160 x 230 mm PDF interior. Spine lettering is inset
 barcodes, 10 mm from the right fold and bottom trim (15 mm from the file's
 bottom including bleed). Text ends above this box. UICLAP adds the codes:
 https://suporte.uiclap.com/support/solutions/articles/67000463871-tenho-isbn-preciso-comprar-o-c%C3%B3digo-de-barras-
-The build pins this template's hash and the 547-page count and refuses a
-changed template/count until its geometry is reviewed. Reconfirm the portal
-template after changes to page count or paper; do not infer spine width from KDP.
+The build pins this template's hash and the 547-page count from v1.0.0 and refuses a
+changed template/count until its geometry is reviewed. Obtain a fresh portal
+template for the 545-page v1.1.1 interior before rerunning `rake uiclap_cover`;
+do not infer spine width from KDP.
 
 ## Interiors and ISBNs
 
@@ -88,9 +89,20 @@ not upload. Check all text against the live areas and leave the template's
 barcode area free of text. KDP places the barcode; these files do not encode
 an ISBN. Each binding has its own ISBN in KDP and in its corresponding interior.
 
-## preview.9 templates verified on 2026-10-16
+## Current interior page counts and checked-in KDP templates
 
-All use 6x9 trim, black-and-white interior and white paper.
+In v1.1.1 (2026-12-07), removing the accidental front-matter blank pages (#16)
+reduced the 6x9 print interiors by 4 pages:
+
+- **PT hardcover / paperback interiors (`build/pt/`):** 527 pages (ebook PDF: 501 pages).
+- **EN hardcover interior (`build/en/`):** 513 pages (ebook PDF: 488 pages).
+
+The KDP templates currently checked in under `assets/cover/kdp/` were verified
+on 2026-10-16 for the 531/517-page interiors (v1.0.0-preview.9 through v1.1.0).
+Download replacement 527-page (PT hardcover and paperback) and 513-page (EN
+hardcover) templates from KDP's cover calculator before running `rake kdp_cover`.
+
+All use 6x9 trim, black-and-white interior and white paper:
 
 | Edition/binding | Pages | Template overall size (inches) | Spine (inches) |
 |---|---:|---:|---:|

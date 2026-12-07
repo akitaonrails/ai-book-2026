@@ -6,6 +6,29 @@ files.
 
 ## Unreleased
 
+## 1.1.1 — 2026-12-07
+
+PDF table-of-contents fix across all editions and Chapter 3 clarifications in
+Portuguese and English. Removing the accidental front-matter blank pages changes
+the PDF page counts (PT print 527, ebook 501, local UICLAP 545; EN print 513,
+ebook 488); new physical wraparound covers require fresh KDP/UICLAP templates
+for those counts.
+
+- Fixed the PDF table of contents (*Sumário* / *Contents*), clickable TOC links,
+  PDF bookmarks and chapter-opening running headers across every PDF edition:
+  flushing pending floats at the end of each unit instead of ahead of the
+  level-1 heading `pagebreak` anchors headings on their actual opening pages,
+  eliminates the stray blank pages before the TOC and the preface, and starts
+  main matter on page 1 (#16). `scripts/page_audit.rb` now enforces heading/TOC
+  alignment (`TOC-OFFSET`).
+- Clarified Chapter 3 in both PT-BR and EN (#17): stated explicitly that an
+  agent is the model plus its harness (noting the everyday shorthand of calling
+  tools like Claude Code and OpenCode coding agents) and attributed system
+  prompt, tools and loop to the harness; explained why the mixed DeepSeek/Opus
+  fallback scored 69 (Opus jumped in mid-failure without full task context,
+  leaving documentation and packaging incomplete); and aligned the opening hook
+  with both the stalled DeepSeek run and the clean July plugin comparison.
+
 ## 1.1.0 — 2026-11-18
 
 Copyedit fixes to the PT-BR edition and an opt-in audiobook pipeline. The

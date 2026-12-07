@@ -12,6 +12,15 @@ that a later blog edit can be propagated to exactly the affected text.
 docs/
   DESIGN.md            this file
   BOOK-VOICE.md        blog voice → book voice rules (narrative, conversions)
+  DRAFTING.md          per-chapter drafting contract
+  EDITORIAL-RULES.md   argument and reader-experience rules learned from reviews
+  INTEGRATION.md       cross-chapter fact and consistency rules
+  TRANSLATING.md       PT-BR → EN translation and re-sync contract
+  COPYEDIT.md          mechanical + reader copyedit workflow
+  PERSONA-REVIEW.md    simulated target-reader evaluation procedure
+  CHANGE-PLAYBOOK.md   safe structural change procedure and tool guarantees
+  ACCESSIBILITY.md     figure/table accessibility and Kindle authoring contract
+  PRINT-COVERS.md      hardcover, paperback and UICLAP interior/cover builds
   analysis-schema.yml  schema for per-post analyses
   research/            TOOLCHAIN.md, ACCESSIBILITY.md, IMAGES.md, FURTHER-READING.md, LINKCHECK.md
 private/               (gitignored) research on private reference projects, alias map for private provenance markers, public-guard patterns
@@ -22,17 +31,22 @@ inventory/             (machine-generated or machine-checked; never hand-prose)
   lineage.yml          which post supersedes which; corrections from reference projects
 book/
   outline.yml          SOURCE OF TRUTH for structure: parts, chapters, briefs, sources, exclusions
+  continuity.yml       canonical figures, recurring terms, naming rules and signature lines
+  integration.yml      cross-chapter editorial rulings and decisions
   pt/                  PT-BR chapter sources (Quarto markdown), one file per outline id
-  en/                  EN edition, later, same ids
+  en/                  EN edition, translated 1-to-1 from PT, same ids
+  parked/              material removed with restore notes and tracked source hashes
   back/references.yaml CSL-YAML bibliography shared by both editions
-  back/glossary.yml    terms with PT/EN definitions and first-use chapter
+  back/glossary-*.yml  curated PT-BR and EN glossary definitions
 assets/
-  diagrams/            D2 sources + per-language label files → SVG/PNG
-  illustrations/       generated concept art (label-free) + overlay specs
-  photos/              fetched photos
-  credits.yml          one record per image: source, license, prompt/model, attribution, KDP disclosure
-scripts/               Ruby: inventory, links, analyses check, outline_check, drift, lint_chapter, build helpers
-tools/                 pinned Quarto (bundles Pandoc + Typst), epubcheck, d2 (gitignored binaries, versions in tools/VERSIONS)
+  diagrams/            D2 sources + per-language label files
+  charts/              matplotlib and ImageMagick label-overlay scripts
+  figures/             rendered figures (shared in assets/figures/, EN-specific in assets/figures/en/)
+  cover/               edition covers plus KDP and UICLAP wraparound templates
+  credits/*.yml        one record per image: source, license, prompt/model, attribution, KDP disclosure
+  fonts/, style/, csl/ bundled OFL fonts, EPUB/HTML CSS, ABNT citation style
+scripts/               Ruby: inventory, links, outline_check, drift, lint_chapter, doctor, page_audit, audiobook_text, build helpers
+tools/                 pinned Quarto (bundles Pandoc + Typst), epubcheck, d2, DAISY Ace (gitignored binaries, checksums in tools/SHA256SUMS)
 ```
 
 ## Provenance model (three layers)
@@ -58,7 +72,7 @@ counted as used AI posts, are exempt from the cut-off check, and `fontes`
 lists the cited ones in a group of their own. A marker pointing at a post that
 is neither in the corpus nor in `background_sources` is a doctor error.
 
-Images carry their own provenance in `assets/credits.yml`; bibliography
+Images carry their own provenance in `assets/credits/*.yml`; bibliography
 entries record `note: cited-by <post ids>`.
 
 ## Pipeline
@@ -70,13 +84,14 @@ entries record `note: cited-by <post ids>`.
 | 2. Lineage + outline | human-approved | no | lineage.yml, outline.yml |
 | 3. Draft chapters | one agent per chapter, brief from outline + analyses + posts + lineage | yes, by chapter | book/pt/chNN.md |
 | 4. Citations | per-chapter agent turns cited URLs into CSL entries | yes | references.yaml (merged, deduped) |
-| 5. Glossary | collect `[x]{.gls}` marks, draft definitions | yes | glossary.yml |
+| 5. Glossary | collect `[x]{.gls}` marks, draft definitions | yes | glossary-{pt,en}.yml |
 | 6. Fact-check | `fact-check` checker prompt on new/changed claims, reference projects for local facts | yes | corrections applied |
 | 7. Humanizer + akita-finish | per chapter | yes | final prose |
-| 8. Lint | `rake lint` (lint_chapter.rb) | n/a | zero errors |
-| 9. Figures | D2 diagrams, generated art, Commons photos | yes | assets/ + credits.yml |
-| 10. Build | `rake build` → Quarto profiles; Kindle cleanup; EPUB landmarks | n/a | EPUB, PDF, HTML (+DOCX for editors) |
-| 11. Validate | epubcheck, DAISY Ace, book-specific accessibility and Kindle checks | n/a | reports in build/a11y/ + page audits |
+| 8. Lint | `rake check` (outline_check.rb, lint_chapter.rb, doctor.rb) | n/a | zero errors |
+| 9. Figures | D2 diagrams, matplotlib charts, generated art, licensed photos | yes | assets/figures/ + assets/credits/ |
+| 10. Build | `rake build` → Quarto profiles; Kindle cleanup; EPUB landmarks | n/a | EPUB, print/paperback/ebook PDFs, HTML, DOCX |
+| 11. Validate | epubcheck, DAISY Ace, book-specific accessibility, `page_audit.rb`, `doctor.rb --output` | n/a | reports in build/a11y/ + page & TOC audits |
+| 12. Audiobook (opt-in) | `rake audiobook` (`audiobook_text.rb` + pinned `epub2tts-edge`) | n/a | M4B with chapters and cover (release-gated by `AUDIOBOOK=true`) |
 
 Continuity across parallel drafters: drafters get the full outline, the
 voice guide, and a shared `book/continuity.yml` (recurring characters, terms
@@ -87,8 +102,10 @@ I-II, then III-V) so later chapters can build on earlier ones.
 ## Workflows
 
 ### Build
-`rake build` (or `rake build:pt`, `build:epub`, `build:pdf`). Deterministic
-from the repo plus pinned tools; no network.
+`rake build` (or `rake build BOOK_LANG=en`; `rake uiclap_pdf` for the local
+PT-BR 16 × 23 cm UICLAP interior). Deterministic from the repo plus pinned
+tools; no network. See `docs/PRINT-COVERS.md` for hardcover, paperback and
+UICLAP cover composition (`rake kdp_cover`, `rake uiclap_cover`).
 
 Every build cleans the EPUB before validation: Quarto's unused inline styles,
 embedded `data:` icons and flex-panel rules are removed because Amazon Kindle's

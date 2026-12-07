@@ -37,7 +37,7 @@ Download the latest edition from
 | `Competente-o-Suficiente-paperback.pdf` | Paperback interior (6 × 9 in) |
 | `Competent-Enough.epub`, `Competent-Enough-ebook.pdf`, `Competent-Enough.pdf` | The English edition, same formats |
 
-**Status:** version 1.0, published in Brazilian Portuguese and English.
+**Status:** version 1.1.1, published in Brazilian Portuguese and English.
 Future corrections and updates will be versioned separately.
 
 ## What's inside
@@ -51,7 +51,7 @@ Future corrections and updates will be versioned separately.
 | V. E o meu emprego? | Will it take my job? What comes next? |
 
 Plus two interludes, an optional no-math appendix on how the machine works
-inside, a timeline, practical checklists, a glossary of 144 terms and 292
+inside, a timeline, practical checklists, a glossary of 146 terms and 316
 references.
 
 ## Em português
