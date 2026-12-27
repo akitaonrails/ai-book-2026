@@ -6,6 +6,29 @@ files.
 
 ## Unreleased
 
+## 1.1.2 — 2026-12-27
+
+Glossary additions, full-book first-mention glossary links across Portuguese
+and English, and Portuguese grammar fixes. Print interior page counts stay the
+same (PT print 527, local UICLAP 545; EN print 513, ebook 488); the PT ebook
+PDF moves from 501 to 502 pages.
+
+- Added `biblioteca` / `library` (with an inline plain-language gloss at its
+  first narrative use in Chapter 2) and `interpretador` / `interpreter` (linked
+  in Chapter 19) to both glossaries, bringing the glossary to 148 terms
+  (#21, #24).
+- Linked the first prose mentions of `MCP`, `emulador`, `API`, and `compilador`
+  in Chapter 3 (and `compilador` at its contextual explanation in Chapter 17)
+  across both PT-BR and EN (#18, #19, #20, #23), and swept the entire book in
+  reading order so every technical glossary term links on its first prose
+  mention without double-expanding acronyms.
+- Added automated regression guards in `scripts/doctor.rb` (and `test/test_doctor.rb`)
+  to flag glossary terms used unmarked in prose before their first `{.gls}` link
+  and to enforce PT/EN glossary key parity.
+- Fixed transitive `caber` without the preposition `em` in PT-BR Chapter 2
+  ("Quando passou a caber um romance inteiro na mesa") and Appendix J
+  ("Quando passou a caber um romance inteiro na janela") (#22).
+
 ## 1.1.1 — 2026-12-07
 
 PDF table-of-contents fix across all editions and Chapter 3 clarifications in

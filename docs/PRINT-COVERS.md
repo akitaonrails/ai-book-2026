@@ -21,9 +21,9 @@ mirrored pages. These retain the previously checked 16x23 layout unchanged.
 The existing fonts and figure sizes are retained; the final page count is
 reported by the audit, not assumed from the Amazon edition.
 
-Local interior verified on 2026-12-07 (v1.1.1): 545 pages, 160 x 230 mm, strict
-page audit clean (was 547 pages in v1.0.0–v1.1.0 before the #16 front-matter
-blank-page fix). No UICLAP ISBN is configured.
+Local interior verified on 2026-12-27 (v1.1.2): 545 pages, 160 x 230 mm, strict
+page audit clean (same count as v1.1.1; was 547 pages in v1.0.0–v1.1.0 before
+the #16 front-matter blank-page fix). No UICLAP ISBN is configured.
 
 `rake uiclap_cover` builds the upload file
 `build/uiclap/pt/Competente-o-Suficiente-uiclap-cover.jpg`, plus a PDF proof
@@ -42,7 +42,7 @@ bottom including bleed). Text ends above this box. UICLAP adds the codes:
 https://suporte.uiclap.com/support/solutions/articles/67000463871-tenho-isbn-preciso-comprar-o-c%C3%B3digo-de-barras-
 The build pins this template's hash and the 547-page count from v1.0.0 and refuses a
 changed template/count until its geometry is reviewed. Obtain a fresh portal
-template for the 545-page v1.1.1 interior before rerunning `rake uiclap_cover`;
+template for the 545-page v1.1.2 interior before rerunning `rake uiclap_cover`;
 do not infer spine width from KDP.
 
 ## Interiors and ISBNs
@@ -91,10 +91,10 @@ an ISBN. Each binding has its own ISBN in KDP and in its corresponding interior.
 
 ## Current interior page counts and checked-in KDP templates
 
-In v1.1.1 (2026-12-07), removing the accidental front-matter blank pages (#16)
-reduced the 6x9 print interiors by 4 pages:
+In v1.1.2 (2026-12-27), the 6x9 print interiors stay at the same page counts as
+v1.1.1 (4 pages shorter than v1.0.0–v1.1.0 after the #16 front-matter fix):
 
-- **PT hardcover / paperback interiors (`build/pt/`):** 527 pages (ebook PDF: 501 pages).
+- **PT hardcover / paperback interiors (`build/pt/`):** 527 pages (ebook PDF: 502 pages).
 - **EN hardcover interior (`build/en/`):** 513 pages (ebook PDF: 488 pages).
 
 The KDP templates currently checked in under `assets/cover/kdp/` were verified

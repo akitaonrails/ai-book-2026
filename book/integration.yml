@@ -157,3 +157,8 @@ items:
   - chapters: [ch03]
     issue: "Chapter 3 blurred agent (model + harness) with harness right after defining both, left unexplained why the mixed DeepSeek/Opus fallback scored 69 (lower than both models alone), and opened with 'from failure to the elite' right before the invalid 69 baseline (#17)."
     ruling: "State explicitly that agent = model + harness (noting the everyday shorthand of calling tools like Claude Code and OpenCode coding agents) and attribute system prompt, tools and loop to the harness. Explain from the 04/24 post that the 69 score came from Opus entering mid-failure as a fallback without the full task context, leaving documentation and packaging incomplete. Scope the opening hook to cover both stalling out of the gate (DeepSeek) and going from near-zero delivery to the elite (MiniMax M3 / Grok 4.3)."
+
+  # --- 2026-12-27: reader review of glossary links, missing terms and caber regência (#18-#24)
+  - chapters: [prefacio, como-ler, antes, ch01, ch02, ch03, ch05, ch06, ch08, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, aptecnico, glossary]
+    issue: "Several glossary terms (MCP, emulador, API, compilador and sibling technical terms) appeared unmarked in prose before their first {.gls} link; biblioteca and interpretador were missing from the glossary; and ch02/aptecnico used 'caber' transitively without 'em' (#18-#24)."
+    ruling: "Add biblioteca and interpretador to both glossaries (148 terms total), link every technical glossary term on its first prose mention across PT and EN (without double-expanding acronyms or mutating verbatim error quotes), fix 'caber' regência in ch02 and aptecnico, and guard early unmarked glossary terms and PT/EN glossary parity in scripts/doctor.rb."
