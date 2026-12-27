@@ -60,7 +60,7 @@ Você não precisa saber programar. Eu sou programador, e muito do que eu conto 
 ## De que lado eu estou
 
 <!-- src: 2023/02/14/akitando-138-meu-comeco-de-carreira-durante-a-bolha-1997-a-2002-bug-do-milenio-crash -->
-Eu programo desde 1990 e comecei a trabalhar em 1996, em agências e empresas pontocom que não sobreviveram ao estouro da bolha da internet, e depois passei cinco anos integrando sistemas SAP em empresas grandes. Em 2007 fui pro Ruby on Rails, organizei a RubyConf Brasil de 2008 a 2016, fundei a Codeminer 42 em 2011 e, de 2018 a 2023, mantive o Akitando, um canal de vídeo que fiz pra ensinar o conhecimento que sobrevive às bolhas.
+Eu programo desde 1990 e comecei a trabalhar em 1996, em agências e empresas pontocom que não sobreviveram ao estouro da [bolha]{.gls} da internet, e depois passei cinco anos integrando sistemas SAP em empresas grandes. Em 2007 fui pro Ruby on Rails, organizei a RubyConf Brasil de 2008 a 2016, fundei a Codeminer 42 em 2011 e, de 2018 a 2023, mantive o Akitando, um canal de vídeo que fiz pra ensinar o conhecimento que sobrevive às bolhas.
 
 <!-- src: 2026/02/08/rant-ia-acabou-com-programadores -->
 Também escrevo num blog desde 2006. Vi a internet continuar existindo depois do estouro, e vi profissões inteiras aparecerem e sumirem. Essa memória ajuda a ouvir um anúncio de "revolução" com alguma calma, e é dela que vem o ceticismo que você vai encontrar neste livro.

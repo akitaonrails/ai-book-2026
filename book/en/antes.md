@@ -4,20 +4,20 @@ chapter: "Before You Start: What This Book Doesn't Explain"
 sources: []
 refs_projects: []
 blog_commit: "b9c029231693369b8f895576b491c878aea3e8da"
-translated_from: {file: book/pt/antes.md, sha256: "e3caa7a3e37198e0bc1345afec4ca23867d2329effed07e0789ebb1097a7d2b2"}
+translated_from: {file: book/pt/antes.md, sha256: "4fe392c215f9690d98bb79ea03fe3c1078da6dfd0b35ff7b6cb2d0ee66bb988e"}
 ---
 
 # Before You Start: What This Book Doesn't Explain {#sec-antes .unnumbered}
 
 <!-- src: original -->
-This book gives you intuitions about how these machines work, and stops there. @sec-ch01 explains what a language model is, why it works with pieces of words, the difference between training a model and using it, and why it learns nothing from you once it's done. They're everyday images, with no math at all, and they're enough to follow the story.
+This book gives you intuitions about how these machines work, and stops there. @sec-ch01 explains what a language model is, why it works with pieces of words, the difference between [training]{.gls key=treinamento} a model and using it, and why it learns nothing from you once it's done. They're everyday images, with no math at all, and they're enough to follow the story.
 
 What I left out on purpose is the mechanics inside:
 
 - how a [neural network]{.gls key=rede-neural} learns, with [gradient descent]{.gls key=descida-do-gradiente} and [backpropagation]{.gls key=retropropagacao};
 - what [embeddings]{.gls key=embedding} are, the lists of numbers that represent the meaning of a piece of text;
 - how a [transformer]{.gls}, the architecture behind all of these models, and its [attention]{.gls key=atencao} mechanism work;
-- how [pretraining]{.gls key=pre-treino} and [RLHF]{.gls} (reinforcement learning from human feedback) turn a heap of text into a polite assistant.
+- how [pretraining]{.gls key=pre-treino} and [RLHF]{.gls} ([reinforcement learning]{.gls key=aprendizado-por-reforco} from human feedback) turn a heap of text into a polite assistant.
 
 <!-- src: original -->
 Each of these subjects calls for a whole book, and those books exist, written by people who research or build these things. A narrative book that tried to do the same would turn into a textbook by page ten.

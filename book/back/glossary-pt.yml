@@ -74,6 +74,11 @@ benchmark:
   def: Uma prova padronizada, a mesma pra todos os competidores e corrigida do mesmo
     jeito, usada pra comparar sistemas. Mede uma coisa específica, de um jeito específico;
     nunca a "inteligência" em geral.
+biblioteca:
+  term: Biblioteca
+  def: Um pacote de código pronto que outros programas usam pra não reinventar a roda,
+    como ler arquivos, falar com um serviço externo ou desenhar gráficos. Em inglês,
+    library.
 binario:
   term: Binário
   def: O arquivo de um programa já passado pelo compilador, pronto pro computador
@@ -297,6 +302,11 @@ inferencia:
   term: Inferência
   def: Usar um modelo já treinado pra gerar respostas. É o que acontece cada vez que
     você manda uma pergunta, e os parâmetros do modelo não mudam nesse processo.
+interpretador:
+  term: Interpretador
+  def: Programa que lê o código escrito numa linguagem de programação e executa as
+    instruções direto, linha por linha, sem precisar gerar antes um arquivo binário
+    como faz o compilador. Python e Ruby costumam rodar assim.
 ipo:
   term: IPO
   long: Initial Public Offering

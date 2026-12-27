@@ -11,7 +11,7 @@ sources:
   - {post: 2023/02/14/akitando-138-meu-comeco-de-carreira-durante-a-bolha-1997-a-2002-bug-do-milenio-crash, sha256: "79a02c73df595ddf8952c7bfbbd8023f51a3297b259610afa65901112dfe4160", commit: "b54f14bf348a68cd8529004a4743d35dbbc5590d"}
 refs_projects: []
 blog_commit: "b9c029231693369b8f895576b491c878aea3e8da"
-translated_from: {file: book/pt/index.md, sha256: "cd4a5e775321ab9cbe7ee80c70948bcde10eb896be7fce8c1573831eef46eef5"}
+translated_from: {file: book/pt/index.md, sha256: "2891ee39a048e72cace0d00f7be4115d871d1c5915e915f6ea04b21febe85970"}
 ---
 
 # Preface {#sec-prefacio .unnumbered}
@@ -61,7 +61,7 @@ You don't need to know how to program. I'm a programmer, and a lot of what I tel
 ## Whose Side I'm On
 
 <!-- src: 2023/02/14/akitando-138-meu-comeco-de-carreira-durante-a-bolha-1997-a-2002-bug-do-milenio-crash -->
-I've been programming since 1990. I started working in 1996, at ad agencies and dot-com companies that didn't survive the bursting of the internet bubble, and then I spent five years integrating SAP systems at large companies. In 2007 I moved to Ruby on Rails, I organized RubyConf Brasil from 2008 to 2016, I founded Codeminer 42 in 2011, and from 2018 to 2023 I ran Akitando, a video channel I made to teach the knowledge that survives bubbles.
+I've been programming since 1990. I started working in 1996, at ad agencies and dot-com companies that didn't survive the bursting of the internet [bubble]{.gls key=bolha}, and then I spent five years integrating SAP systems at large companies. In 2007 I moved to Ruby on Rails, I organized RubyConf Brasil from 2008 to 2016, I founded Codeminer 42 in 2011, and from 2018 to 2023 I ran Akitando, a video channel I made to teach the knowledge that survives bubbles.
 
 <!-- src: 2026/02/08/rant-ia-acabou-com-programadores -->
 I've also been blogging since 2006. I watched the internet keep right on existing after the bubble burst, and I watched entire professions appear and vanish. That memory helps when you hear an ad for a "revolution" and want to keep your head, and it's where the skepticism you'll find in this book comes from.

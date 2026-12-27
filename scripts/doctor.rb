@@ -8,7 +8,9 @@
 # Source checks (fast, no build needed):
 #   ids        every @sec-/@fig- reference resolves to an id defined in the edition
 #   citations  every [@key] exists in the bibliography; uncited entries (warning)
-#   glossary   every {.gls} key exists; defined-but-unused keys (warning)
+#   glossary   every {.gls} key exists; defined-but-unused keys (warning);
+#              glossary term appearing unmarked in prose before its first {.gls}
+#              link (warning); non-PT glossary keys match PT (error)
 #   figures    every image exists, has a credits record, isn't a placeholder
 #   provenance markers and front-matter sources agree; no source predates the
 #              cut-off (outline meta.source_from) or is in outline `excluded`;
@@ -104,12 +106,76 @@ if LANG == "pt"
 end
 
 # ---- glossary ---------------------------------------------------------------
+GLS_SPAN_RE = /\[([^\]]+)\]\{\.gls(?:\s+key=([\w-]+))?\}/
+# Polysemous ordinary words that legitimately appear in non-technical senses
+# before their technical definition (e.g. "contexto" of a blog post, "perda"
+# of detail, "recall binário", model "snapshot", "at its root", "assembly line",
+# "hooks your chat apps", refusal-knob "calibration").
+GLOSSARY_SKIP_EARLY = {
+  "pt" => %w[contexto perda binario snapshot],
+  "en" => %w[contexto perda binario snapshot root assembly hook calibracao],
+}.freeze
 gfile = File.join(ROOT, "book", "back", "glossary-#{LANG}.yml")
-gkeys = File.exist?(gfile) ? YAML.load_file(gfile).keys : []
+glossary = File.exist?(gfile) ? (YAML.load_file(gfile) || {}) : {}
+gkeys = glossary.keys
 err.("glossary", "#{gfile.delete_prefix(ROOT + '/')} missing") if gkeys.empty?
-used = units.flat_map { |_, u| u[:text].scan(/\[([^\]]+)\]\{\.gls(?:\s+key=([\w-]+))?\}/).map { |t, k| k || t.downcase } }.uniq
+first_gls = {}
+units.each_with_index do |(id, u), ui|
+  u[:text].scan(GLS_SPAN_RE) do |t, k|
+    key = k || t.downcase
+    first_gls[key] ||= [ui, id, Regexp.last_match.begin(0)]
+  end
+end
+used = first_gls.keys
 (used - gkeys).each { err.("glossary", "key #{_1} used but not defined") }
 (gkeys - used).each { warn_.("glossary", "key #{_1} defined but never used") }
+
+# Flag glossary terms used unmarked in prose before their first {.gls} link.
+term_pattern = lambda do |term|
+  variants = [term]
+  if term.end_with?("ão")
+    variants << term.sub(/ão\z/, "ões")
+  elsif term.match?(/[^aeiou]y\z/i)
+    variants << term.sub(/y\z/i, "ies")
+  elsif term.match?(/(?:[rzsx]|ch|sh)\z/i)
+    variants << "#{term}es"
+  else
+    variants << "#{term}s"
+  end
+  /(?<![\p{L}\d-])(?:#{variants.uniq.map { Regexp.escape(_1) }.join('|')})(?![\p{L}\d-])/i
+end
+strip_nonprose = lambda do |text|
+  text.gsub(/^```.*?^```/m, "")
+      .lines.reject { _1.lstrip.start_with?("#", "![") }.join
+      .gsub(GLS_SPAN_RE, "")
+      .gsub(/\[@[^\]]+\]/, "")
+      .gsub(/`[^`]+`/, "")
+      .gsub(/"[^"\n]*"/, "")
+end
+unit_list = units.to_a
+skip_early = GLOSSARY_SKIP_EARLY.fetch(LANG, GLOSSARY_SKIP_EARLY["pt"])
+first_gls.each do |key, (fg_idx, fg_unit, fg_pos)|
+  next if skip_early.include?(key) || !glossary.key?(key)
+
+  term = glossary[key]["term"].to_s
+  next if term.empty?
+
+  pat = term_pattern.(term)
+  unit_list[0..fg_idx].each_with_index do |(id, u), ui|
+    if ui == fg_idx
+      para_start = u[:text].rindex("\n\n", fg_pos)
+      next unless para_start
+
+      slice = u[:text][0, para_start]
+    else
+      slice = u[:text]
+    end
+    if strip_nonprose.(slice).match?(pat)
+      warn_.("glossary", "key #{key} (#{term}) appears unmarked in #{id} before first {.gls} in #{fg_unit}")
+      break
+    end
+  end
+end
 
 # ---- figures ----------------------------------------------------------------
 credits = Dir[File.join(ROOT, "assets", "credits", "*.yml")].to_h { r = YAML.load_file(_1, permitted_classes: [Date, Time]); [r["file"], r] }
@@ -212,6 +278,13 @@ end
 
 # ---- translation parity -----------------------------------------------------
 unless LANG == "pt"
+  pt_gfile = File.join(ROOT, "book", "back", "glossary-pt.yml")
+  if File.exist?(pt_gfile) && !gkeys.empty?
+    pt_gkeys = (YAML.load_file(pt_gfile) || {}).keys
+    if pt_gkeys.sort != gkeys.sort
+      err.("glossary", "keys differ from PT: missing=#{(pt_gkeys - gkeys).first(5)} extra=#{(gkeys - pt_gkeys).first(5)}")
+    end
+  end
   units.each do |id, u|
     pt_file = file_of.(id, "pt")
     next unless File.exist?(pt_file)
@@ -231,6 +304,9 @@ unless LANG == "pt"
       b = u[:text].scan(re).flatten.sort
       warn_.(id, "#{what} differ from PT: #{(a - b).first(3)} / #{(b - a).first(3)}") if a != b
     end
+    pt_gls = pt_body.gsub(/<!--.*?-->/m, "").scan(GLS_SPAN_RE).map { |t, k| k || t.downcase }.uniq.sort
+    en_gls = u[:text].scan(GLS_SPAN_RE).map { |t, k| k || t.downcase }.uniq.sort
+    warn_.(id, "glossary marks differ from PT: #{(pt_gls - en_gls).first(3)} / #{(en_gls - pt_gls).first(3)}") if pt_gls != en_gls
   end
 end
 

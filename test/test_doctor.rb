@@ -380,4 +380,35 @@ class TestDoctor < ToolTest
     assert_includes res.out, "ERROR ch01: #{post} predates the cut-off 2026-02-01"
     assert_includes res.out, "ERROR ch01: #{post} is neither in the corpus nor in outline `background_sources`"
   end
+
+  # Regression for #18/#19/#20/#23: a glossary term appearing unmarked in prose
+  # before its first {.gls} link warns (including plurals); occurrences inside
+  # quotes or inline code stay quiet so verbatim errors/titles aren't mangled.
+  def test_glossary_term_unmarked_before_first_link_warns
+    append("ch01", "<!-- src: original -->\nUm teste com tokens aparece antes, e \"token\" ou `token` não conta.")
+    res = doctor
+    assert_exit 0, res
+    assert_includes res.out, "warn  glossary: key token (Token) appears unmarked in ch01 before first {.gls} in ch02"
+
+    fx.edit(fx.unit_rel("ch01")) { _1.sub("Um teste com tokens", "Um teste com [tokens]{.gls key=token}") }
+    refute_includes doctor.out, "appears unmarked in ch01"
+
+    # Also catches an unmarked mention in an earlier paragraph of the same unit.
+    fx.edit(fx.unit_rel("ch01")) { _1.sub("Um [LLM]{.gls}", "Um LLM primeiro.\n\n<!-- src: original -->\nUm [LLM]{.gls}") }
+    assert_includes doctor.out, "warn  glossary: key llm (LLM) appears unmarked in ch01 before first {.gls} in ch01"
+  end
+
+  # Guards PT/EN glossary key parity: glossary-en.yml must match glossary-pt.yml
+  # keys, and each EN unit warns when its {.gls} keys diverge from PT.
+  def test_translation_glossary_parity
+    fx.edit("book/back/glossary-en.yml") { _1 + "\nextra-only:\n  term: Extra\n  def: Only in EN.\n" }
+    res = doctor("--lang", "en")
+    assert_exit 1, res
+    assert_includes res.out, "ERROR glossary: keys differ from PT"
+
+    fx.edit("book/back/glossary-en.yml") { _1.sub(/\nextra-only:.*\z/m, "") }
+    fx.edit(fx.unit_rel("ch02", "en")) { _1.sub("[tokens]{.gls key=token}", "tokens") }
+    res = doctor("--lang", "en")
+    assert_includes res.out, "warn  ch02: glossary marks differ from PT"
+  end
 end

@@ -76,6 +76,11 @@ benchmark:
   def: A standardized exam, the same for every competitor and graded the same way,
     used to compare systems. It measures one specific thing in one specific way, and
     never "intelligence" in general.
+biblioteca:
+  term: Library
+  def: A package of ready-made code that other programs reuse instead of writing from
+    scratch, for tasks like reading files, talking to an external service or drawing
+    charts.
 binario:
   term: Binary
   def: The file of a program after it has gone through the compiler, ready for the
@@ -300,6 +305,12 @@ inferencia:
   term: Inference
   def: Using an already trained model to generate answers. It is what happens every
     time you send a question, and the model's parameters stay unchanged throughout.
+interpretador:
+  term: Interpreter
+  def: A program that reads code written in a programming language and executes the
+    instructions directly, step by step, without first turning the program into a
+    separate binary file the way a compiler does. Python and Ruby usually run this
+    way.
 ipo:
   term: IPO
   long: Initial Public Offering

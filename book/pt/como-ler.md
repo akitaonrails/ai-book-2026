@@ -26,17 +26,17 @@ Se você chegou com uma pergunta específica, estes são os capítulos que respo
 - Só curiosidade, ou vontade de boas histórias? O @sec-ch01, o @sec-ch05, o @sec-ch15 e os dois interlúdios (@sec-interlude1 e @sec-interlude2).
 
 <!-- src: original -->
-Se você programa, os bastidores que eu tirei dos capítulos pra não cansar quem não programa estão num apêndice próprio (@sec-aptecnico): depuração passo a passo, contas de hardware, nomes de biblioteca e a mecânica dos testes.
+Se você programa, os bastidores que eu tirei dos capítulos pra não cansar quem não programa estão num apêndice próprio (@sec-aptecnico): depuração passo a passo, contas de hardware, nomes de [biblioteca]{.gls} e a mecânica dos testes.
 
 <!-- src: original -->
 Entre as partes há dois interlúdios, mais curtos e mais leves, pra respirar. Os apêndices, no fim, guardam o que atrapalharia a narrativa:
 
 - um passeio opcional pela mecânica da máquina, sem matemática, e uma lista curta de livros e vídeos pra quem quiser aprender a mecânica de verdade (@sec-apleituras);
 - um guia curto de como estudar com a IA do lado (@sec-apestudar) e as três bolhas que eu atravessei, lado a lado e com os números de cada uma (@sec-apbolhas);
-- uma linha do tempo, do transformer de 2017 até outubro de 2026;
+- uma linha do tempo, do [transformer]{.gls} de 2017 até outubro de 2026;
 - um kit mínimo pra usar agentes de IA com segurança;
 - a ferramenta de memória pra agentes que eu construí ao longo do ano;
-- duas listas curtas pra conferir um benchmark ou um anúncio;
+- duas listas curtas pra conferir um [benchmark]{.gls} ou um anúncio;
 - os bastidores técnicos, pra quem programa.
 
 Se você pular, vai tropeçar de vez em quando num termo ou num personagem que apareceu antes. O texto indica o capítulo onde ele foi explicado, e o glossário cobre o resto.

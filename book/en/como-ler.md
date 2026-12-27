@@ -4,7 +4,7 @@ chapter: "How to Read This Book"
 sources: []
 refs_projects: []
 blog_commit: "b9c029231693369b8f895576b491c878aea3e8da"
-translated_from: {file: book/pt/como-ler.md, sha256: "00ca98bf728c2d550846969f7dcbc1292b5687ec4c9a3bd4538c6f084f0610ce"}
+translated_from: {file: book/pt/como-ler.md, sha256: "161926fb54749dfd9f9c9c06bf94e37d6a3fa2ccb39ded0432397eaa035a1b2d"}
 ---
 
 # How to Read This Book {#sec-como-ler .unnumbered}
@@ -27,17 +27,17 @@ If you arrived with a specific question, these are the chapters that answer it. 
 - Just curious, or in the mood for good stories? @sec-ch01, @sec-ch05, @sec-ch15 and the two interludes (@sec-interlude1 and @sec-interlude2).
 
 <!-- src: original -->
-If you program, the behind-the-scenes material I took out of the chapters so as not to tire the readers who don't is in an appendix of its own (@sec-aptecnico): step-by-step debugging, hardware math, library names and the mechanics of the tests.
+If you program, the behind-the-scenes material I took out of the chapters so as not to tire the readers who don't is in an appendix of its own (@sec-aptecnico): step-by-step debugging, hardware math, [library]{.gls key=biblioteca} names and the mechanics of the tests.
 
 <!-- src: original -->
 Between the parts there are two interludes, shorter and lighter, to catch your breath. The appendices, at the back, hold whatever would get in the way of the story:
 
 - an optional tour of the machine's mechanics, with no math, and a short list of books and videos for anyone who wants to learn the mechanics for real (@sec-apleituras);
 - a short guide to studying with AI at your side (@sec-apestudar) and the three bubbles I lived through, side by side and with the numbers for each (@sec-apbolhas);
-- a timeline, from the 2017 transformer to October 2026;
+- a timeline, from the 2017 [transformer]{.gls} to October 2026;
 - a bare-minimum kit for using AI agents safely;
 - the memory tool for agents that I built over the year;
-- two short checklists for sizing up a benchmark or an ad;
+- two short checklists for sizing up a [benchmark]{.gls} or an ad;
 - the technical behind-the-scenes, for those who program.
 
 If you skip around, you'll trip now and then over a term or a character that showed up earlier. The text points to the chapter where it was explained, and the glossary covers the rest.
