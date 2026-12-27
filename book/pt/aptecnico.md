@@ -74,7 +74,7 @@ Virou indústria. Pinecone, Weaviate, Qdrant, Chroma, LangChain, LlamaIndex: pro
 A memória do Claude Code era um índice em texto, arquivos de tópico e transcrições pesquisadas por palavra-chave, com a ferramenta mais velha e mais burra que existe pra isso: procurar onde a palavra aparece, letra por letra. Nenhum embedding, nenhum banco vetorial. A navegação pelo código dos projetos funcionava do mesmo jeito: listar arquivos, procurar palavras, abrir o arquivo inteiro.
 
 <!-- src: 2026/04/06/rag-esta-morto-contexto-longo -->
-A minha leitura é que a equação mudou de lado. Quando a janela era minúscula, o leitor (o modelo) era caro e limitado, então o buscador tinha que ser esperto e seletivo. Quando a janela passou a caber um romance inteiro, o leitor virou a peça mais inteligente do sistema, e o buscador pôde voltar a ser burro: ele só precisa trazer bastante coisa possivelmente relevante, e quem separa o que importa é o modelo.
+A minha leitura é que a equação mudou de lado. Quando a janela era minúscula, o leitor (o modelo) era caro e limitado, então o buscador tinha que ser esperto e seletivo. Quando passou a caber um romance inteiro na janela, o leitor virou a peça mais inteligente do sistema, e o buscador pôde voltar a ser burro: ele só precisa trazer bastante coisa possivelmente relevante, e quem separa o que importa é o modelo.
 
 ### Os defeitos que os tutoriais não mostravam
 
