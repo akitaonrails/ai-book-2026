@@ -324,19 +324,20 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
   <macro name="issued">
     <choose>
       <if variable="issued" match="any">
-        <group>
-          <choose>
-            <if type="book chapter" match="none">
-              <date variable="issued">
-                <date-part name="day" suffix=" "/>
-                <date-part name="month" form="short" suffix=" "/>
-              </date>
-            </if>
-          </choose>
-          <date variable="issued">
-            <date-part name="year"/>
-          </date>
-        </group>
+        <choose>
+          <if type="book chapter" match="none">
+            <date variable="issued">
+              <date-part name="day" suffix=" "/>
+              <date-part name="month" form="short" suffix=" "/>
+              <date-part name="year"/>
+            </date>
+          </if>
+          <else>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </else>
+        </choose>
       </if>
       <else>
         <text value="[S.d.]" font-style="italic"/>
