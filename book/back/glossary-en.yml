@@ -262,6 +262,11 @@ fosso:
   def: In business jargon, whatever protects a company from the competition and is
     hard to copy, like the water-filled moat around a castle. It can be a brand, exclusive
     data, a network of customers or a technology that is expensive to reproduce.
+framework:
+  term: Framework
+  def: A ready-made structure that already brings the layout and common building blocks
+    of a program (such as routes, pages and data access), leaving the programmer to
+    write only what is specific to the project. Ruby on Rails is an example.
 gateway:
   term: Gateway
   def: A program that sits at the front door between the internet and your services,

@@ -260,6 +260,11 @@ fosso:
     concorrência e é difícil de copiar, como o fosso com água em volta de um castelo.
     Pode ser uma marca, dados exclusivos, uma rede de clientes ou uma tecnologia cara
     de reproduzir.
+framework:
+  term: Framework
+  def: Uma estrutura pronta que já traz a organização e as peças comuns de um programa
+    (como rotas, páginas e acesso a dados), deixando quem programa escrever só o que
+    é específico do projeto. Ruby on Rails é um exemplo.
 gateway:
   term: Gateway
   def: Programa que fica na porta de entrada entre a internet e os seus serviços,
